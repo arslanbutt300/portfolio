@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Arslan Ahmad – Lead iOS Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0d12;
+    --bg2: #111520;
+    --bg3: #161b28;
+    --accent: #4f9cf9;
+    --accent2: #7eb8ff;
+    --gold: #f0b429;
+    --text: #e8edf5;
+    --muted: #7a8499;
+    --border: rgba(255,255,255,0.07);
+    --card: rgba(255,255,255,0.04);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display: flex; align-items:center; justify-content:space-between;
+    padding: 1rem 4rem;
+    background: rgba(10,13,18,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a {
+    color: var(--muted); text-decoration:none;
+    font-size: 0.875rem; font-weight:500; letter-spacing:0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items:center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(79,156,249,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 70%, rgba(240,180,41,0.05) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-tag {
+    display: inline-flex; align-items:center; gap:8px;
+    background: rgba(79,156,249,0.1);
+    border: 1px solid rgba(79,156,249,0.25);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 0.78rem; font-weight:600;
+    color: var(--accent2);
+    letter-spacing: 0.08em; text-transform:uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content:''; width:6px; height:6px;
+    background: var(--accent); border-radius:50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:0.5; transform:scale(1.5); }
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-title {
+    font-size: 1.1rem; font-weight:300;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.01em;
+  }
+  .hero-desc {
+    font-size: 1rem; color: var(--muted);
+    max-width: 480px; line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap:wrap;
+  }
+  .btn-primary {
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--accent); color: #fff;
+    padding: 12px 24px; border-radius: 8px;
+    font-size:0.9rem; font-weight:600;
+    text-decoration:none;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform:translateY(-1px); }
+  .btn-ghost {
+    display:inline-flex; align-items:center; gap:8px;
+    border: 1px solid var(--border); color: var(--muted);
+    padding: 12px 24px; border-radius: 8px;
+    font-size:0.9rem; font-weight:500;
+    text-decoration:none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    display:flex; flex-direction:column; gap:1rem;
+    position:relative;
+  }
+  .phone-mockup {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.5rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .phone-mockup::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .pm-bar {
+    display:flex; align-items:center; gap:8px;
+    margin-bottom: 1rem;
+  }
+  .pm-dot { width:8px; height:8px; border-radius:50%; }
+  .pm-label { font-family:'DM Mono', monospace; font-size:0.72rem; color:var(--muted); }
+  .code-line {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem; line-height:1.8;
+    color: var(--muted);
+  }
+  .code-line .kw { color: #c792ea; }
+  .code-line .fn { color: var(--accent); }
+  .code-line .str { color: #c3e88d; }
+  .code-line .cm { color: #546e7a; font-style:italic; }
+
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3,1fr); gap:1rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align:center;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem; color: var(--accent);
+    display:block;
+  }
+  .stat-lbl { font-size:0.75rem; color:var(--muted); }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; max-width:1200px; margin:0 auto; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size:0.75rem; color:var(--accent);
+    letter-spacing:0.12em; text-transform:uppercase;
+    margin-bottom:0.75rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing:-0.02em; line-height:1.1;
+    margin-bottom: 0.75rem;
+  }
+  .section-sub { color:var(--muted); font-size:1rem; margin-bottom:3rem; max-width:560px; }
+  .divider { width:100%; height:1px; background:var(--border); }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap:1rem;
+  }
+  .skill-cat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius:14px; padding:1.25rem;
+  }
+  .skill-cat-title {
+    font-size:0.8rem; font-weight:600;
+    color:var(--accent2); letter-spacing:0.05em;
+    text-transform:uppercase; margin-bottom:0.75rem;
+  }
+  .skill-tags { display:flex; flex-wrap:wrap; gap:6px; }
+  .tag {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius:6px; padding: 3px 10px;
+    font-size:0.75rem; color:var(--muted);
+  }
+
+  /* EXPERIENCE */
+  .exp-timeline { display:flex; flex-direction:column; gap:0; }
+  .exp-item {
+    display:grid; grid-template-columns: 180px 1fr;
+    gap:2rem; position:relative;
+    padding-bottom: 3rem;
+  }
+  .exp-item::before {
+    content:'';
+    position:absolute; left:179px; top:8px; bottom:0;
+    width:1px; background: var(--border);
+  }
+  .exp-item:last-child::before { display:none; }
+  .exp-dot {
+    position:absolute; left:173px; top:6px;
+    width:13px; height:13px; border-radius:50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    z-index:1;
+  }
+  .exp-date { font-family:'DM Mono',monospace; font-size:0.78rem; color:var(--muted); padding-top:4px; }
+  .exp-company { font-size:1.1rem; font-weight:600; color:var(--text); margin-bottom:2px; }
+  .exp-role { font-size:0.85rem; color:var(--accent2); font-weight:500; margin-bottom:1rem; }
+  .exp-projects { display:flex; flex-direction:column; gap:0.75rem; }
+  .proj-card {
+    background: var(--card);
+    border:1px solid var(--border);
+    border-radius:12px; padding:1rem 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .proj-card:hover { border-color: rgba(79,156,249,0.3); }
+  .proj-name { font-weight:600; font-size:0.95rem; margin-bottom:4px; }
+  .proj-desc { font-size:0.83rem; color:var(--muted); margin-bottom:8px; line-height:1.6; }
+  .proj-tech { display:flex; flex-wrap:wrap; gap:5px; }
+  .proj-tech span {
+    background: rgba(79,156,249,0.1);
+    border:1px solid rgba(79,156,249,0.2);
+    border-radius:4px; padding:2px 8px;
+    font-family:'DM Mono',monospace;
+    font-size:0.7rem; color:var(--accent2);
+  }
+
+  /* CONTACT */
+  .contact-card {
+    background: var(--bg3);
+    border:1px solid var(--border);
+    border-radius:20px; padding:3rem;
+    text-align:center; position:relative; overflow:hidden;
+  }
+  .contact-card::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(79,156,249,0.08) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .contact-email {
+    font-family:'DM Mono',monospace;
+    font-size:1.1rem; color:var(--accent);
+    display:block; margin-bottom:1rem;
+  }
+  .contact-links { display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; }
+  .contact-link {
+    display:inline-flex; align-items:center; gap:6px;
+    color:var(--muted); font-size:0.85rem; text-decoration:none;
+    padding:8px 16px; border:1px solid var(--border); border-radius:8px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-link:hover { color:var(--accent); border-color:var(--accent); }
+
+  footer {
+    text-align:center; padding:2rem;
+    font-size:0.8rem; color:var(--muted);
+    border-top:1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity:0; transform:translateY(24px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity:1; transform:translateY(0); }
+  }
+  .fade-up:nth-child(1){ animation-delay:0.1s; }
+  .fade-up:nth-child(2){ animation-delay:0.2s; }
+  .fade-up:nth-child(3){ animation-delay:0.3s; }
+  .fade-up:nth-child(4){ animation-delay:0.4s; }
+
+  @media(max-width:768px){
+    nav { padding:1rem 1.5rem; }
+    .nav-links { display:none; }
+    .hero { padding:6rem 1.5rem 3rem; }
+    .hero-grid { grid-template-columns:1fr; }
+    .hero-visual { display:none; }
+    section { padding:4rem 1.5rem; }
+    .exp-item { grid-template-columns:1fr; }
+    .exp-item::before,.exp-dot { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">AA</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag fade-up">Available for opportunities</div>
+      <h1 class="hero-name fade-up">Arslan<br/><span>Ahmad</span></h1>
+      <p class="hero-title fade-up">Lead iOS Engineer · 6+ Years Experience</p>
+      <p class="hero-desc fade-up">Building polished, high-performance iOS applications. Experienced with Swift, UIKit, SwiftUI, and complex integrations — from health apps to insurance platforms to media editors.</p>
+      <div class="hero-cta fade-up">
+        <a href="#experience" class="btn-primary">View My Work →</a>
+        <a href="#contact" class="btn-ghost">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="pm-bar">
+          <div class="pm-dot" style="background:#ff5f57"></div>
+          <div class="pm-dot" style="background:#febc2e"></div>
+          <div class="pm-dot" style="background:#28c840"></div>
+          <span class="pm-label" style="margin-left:8px">HealthTracker.swift</span>
+        </div>
+        <div class="code-line"><span class="kw">import</span> HealthKit</div>
+        <div class="code-line"><span class="kw">import</span> SwiftUI</div>
+        <div class="code-line">&nbsp;</div>
+        <div class="code-line"><span class="cm">// Real-time health monitoring</span></div>
+        <div class="code-line"><span class="kw">class</span> <span class="fn">HealthManager</span>: ObservableObject {</div>
+        <div class="code-line">&nbsp; <span class="kw">@Published var</span> heartRate: Double = 0</div>
+        <div class="code-line">&nbsp; <span class="kw">let</span> store = HKHealthStore()</div>
+        <div class="code-line">&nbsp;</div>
+        <div class="code-line">&nbsp; <span class="kw">func</span> <span class="fn">startMonitoring</span>() {</div>
+        <div class="code-line">&nbsp;&nbsp;&nbsp; store.<span class="fn">execute</span>(query)</div>
+        <div class="code-line">&nbsp; }</div>
+        <div class="code-line">}</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-num">6+</span>
+          <span class="stat-lbl">Years iOS</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">12+</span>
+          <span class="stat-lbl">Apps Built</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">2</span>
+          <span class="stat-lbl">Companies</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Expertise</p>
+  <h2 class="section-title">Skills & Technologies</h2>
+  <p class="section-sub">A full-stack iOS skill set built across a wide variety of real-world production apps.</p>
+  <div class="skills-grid">
+    <div class="skill-cat">
+      <div class="skill-cat-title">Core iOS</div>
+      <div class="skill-tags">
+        <span class="tag">Swift</span>
+        <span class="tag">Objective-C</span>
+        <span class="tag">Xcode</span>
+        <span class="tag">UIKit</span>
+        <span class="tag">SwiftUI</span>
+        <span class="tag">iOS SDK</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">Architecture</div>
+      <div class="skill-tags">
+        <span class="tag">Design Patterns</span>
+        <span class="tag">rxSwift</span>
+        <span class="tag">Storyboards</span>
+        <span class="tag">Autolayouts</span>
+        <span class="tag">Cocoapods</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">APIs & Data</div>
+      <div class="skill-tags">
+        <span class="tag">REST API</span>
+        <span class="tag">JSON Parsing</span>
+        <span class="tag">WebSocket</span>
+        <span class="tag">Data Modeling</span>
+        <span class="tag">Postman</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">SDKs & Services</div>
+      <div class="skill-tags">
+        <span class="tag">Firebase</span>
+        <span class="tag">HealthKit</span>
+        <span class="tag">MapKit</span>
+        <span class="tag">MLKit</span>
+        <span class="tag">WatchKit</span>
+        <span class="tag">Push Notifications</span>
+        <span class="tag">In-App Purchases</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">Other</div>
+      <div class="skill-tags">
+        <span class="tag">Java</span>
+        <span class="tag">rxJava</span>
+        <span class="tag">Android Studio</span>
+        <span class="tag">Leancloud</span>
+        <span class="tag">Social Login</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Work History</p>
+  <h2 class="section-title">Experience</h2>
+  <p class="section-sub">From creative media apps to enterprise insurance platforms — building software that matters.</p>
+
+  <div class="exp-timeline">
+
+    <!-- Ozoned -->
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Dec 2022 – Present</div>
+      </div>
+      <div>
+        <div class="exp-dot"></div>
+        <div class="exp-company">Ozoned Digital · Lahore</div>
+        <div class="exp-role">Lead iOS Engineer</div>
+        <div class="exp-projects">
+
+          <div class="proj-card">
+            <div class="proj-name">Jubilee Active</div>
+            <div class="proj-desc">A health and wellness app empowering users to track and improve physical and mental well-being with rich data insights and intuitive tools.</div>
+            <div class="proj-tech">
+              <span>Xcode</span><span>Swift</span><span>HealthKit</span><span>REST APIs</span><span>Graphs</span><span>Custom SDKs</span>
+            </div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-name">Jubilee Agent</div>
+            <div class="proj-desc">A digital insurance platform enabling customers, sales agents, and underwriters to seamlessly manage life insurance operations through digitized, user-friendly workflows.</div>
+            <div class="proj-tech">
+              <span>Xcode</span><span>Swift</span><span>REST APIs</span>
+            </div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-name">JForce</div>
+            <div class="proj-desc">A state-of-the-art agents portal for Jubilee Insurance, empowering agents with tools to manage operations, serve customers effectively, and drive efficiency across the board.</div>
+            <div class="proj-tech">
+              <span>Xcode</span><span>Swift</span><span>REST APIs</span><span>Graphs</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobizion -->
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Jan 2019 – Dec 2022</div>
+      </div>
+      <div>
+        <div class="exp-dot"></div>
+        <div class="exp-company">Mobizion · Daska</div>
+        <div class="exp-role">Mobile App Developer (iOS)</div>
+        <div class="exp-projects">
+
+          <div class="proj-card">
+            <div class="proj-name">TravelDiv</div>
+            <div class="proj-desc">A places search and hotel booking app with account-free booking and nearby holiday destination suggestions.</div>
+            <div class="proj-tech"><span>Swift</span><span>rxSwift</span><span>Java</span><span>rxJava</span><span>Sockets</span></div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-name">Collage Maker</div>
+            <div class="proj-desc">A feature-rich photo collage maker with themed template categories including Christmas, Halloween, Birthdays, and more.</div>
+            <div class="proj-tech"><span>Swift</span><span>Objective-C</span><span>Sketch</span><span>PaintCode</span></div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-name">Cut Paste Photos Pro</div>
+            <div class="proj-desc">An advanced cut-and-paste photo editor for merging multiple images with Rotate, Scale, Flip, and Duplicate tools.</div>
+            <div class="proj-tech"><span>Swift</span><span>Objective-C</span><span>Firebase</span></div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-name">Video Editor / zShot</div>
+            <div class="proj-desc">An all-in-one suite combining video editing, collage, slideshow, photo editing, and document scanning into one app.</div>
+            <div class="proj-tech"><span>Swift</span><span>Objective-C</span><span>Firebase</span><span>Sketch</span></div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-name">iColor</div>
+            <div class="proj-desc">An adult coloring app with hundreds of images across florals, animals, mandalas, and more, including custom page creation.</div>
+            <div class="proj-tech"><span>Swift</span><span>Objective-C</span></div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-name">ThoughtCast</div>
+            <div class="proj-desc">A mentalist tool paired with a sensor board that displays an audience member's writing or drawings in real time across the room.</div>
+            <div class="proj-tech"><span>Swift</span><span>iSkin SDK</span></div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-name">E-Perform</div>
+            <div class="proj-desc">A fitness tracking app integrating Polar devices to monitor heart rate, calories, and running distance with graph-based results.</div>
+            <div class="proj-tech"><span>Swift</span><span>SwiftUI</span><span>Firebase</span><span>Polar SDK</span></div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-name">Hidden Camera Detector</div>
+            <div class="proj-desc">An ML-powered app that detects cameras, routers, and network devices with live camera detection capability.</div>
+            <div class="proj-tech"><span>Swift</span><span>MLKit</span><span>Python</span><span>Colab</span></div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-name">Slide Scanner</div>
+            <div class="proj-desc">A photo scanner app for scanning slide images locally, with collage and slideshow creation and sharing features.</div>
+            <div class="proj-tech"><span>Swift</span><span>MLKit</span></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section>
+  <p class="section-label">Education</p>
+  <h2 class="section-title">Academic Background</h2>
+  <div class="proj-card" style="max-width:500px">
+    <div class="proj-name">Bachelor of Science in Computer Science</div>
+    <div class="proj-desc">University of Sargodha, Gujranwala Campus · 2014 – 2018</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's Connect</p>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="contact-card">
+    <p style="color:var(--muted); margin-bottom:1.5rem; font-size:1rem;">Open to new opportunities, collaborations, and interesting projects.</p>
+    <a href="mailto:arslanbutt300@gmail.com" class="contact-email">arslanbutt300@gmail.com</a>
+    <div class="contact-links">
+      <a href="tel:+923007148373" class="contact-link">📞 +92 300 7148373</a>
+      <a href="https://github.com" class="contact-link">⌨ GitHub</a>
+      <a href="https://linkedin.com" class="contact-link">🔗 LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built for Arslan Ahmad · Lead iOS Engineer · 2025</p>
+</footer>
+
+</body>
+</html>
